@@ -1,0 +1,384 @@
+:root {
+  --primary: #0b3d91;
+  --secondary: #fc3d21;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --gray: #6c757d;
+  --light-gray: #e9ecef;
+  --bg: #f5f7fa;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* DARK MODE VARIABLES */
+body.dark-mode {
+  --bg: #121212;
+  --light: #1e1e1e;
+  --dark: #f8f9fa;
+  --gray: #aaaaaa;
+  --light-gray: #2c2c2c;
+  --card-shadow: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+header {
+  background: linear-gradient(135deg, var(--primary), #1a56db);
+  color: white;
+  padding: 1.5rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.tagline {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* ========== DASHBOARD GRID ========== */
+main {
+  padding: 2rem 0;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+
+@media (max-width: 992px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== PANELS ========== */
+.query-panel,
+.results-panel {
+  background: var(--light);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px var(--card-shadow);
+}
+
+.panel-title {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  border-bottom: 2px solid var(--light-gray);
+  padding-bottom: 0.5rem;
+}
+
+/* ========== FORMS ========== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 1rem;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.25);
+}
+
+/* ========== MAP ========= */
+.map-container {
+  height: 300px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid #ced4da;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+.location-info {
+  background-color: var(--light-gray);
+  padding: 0.75rem;
+  border-radius: 5px;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* ========== CONDITIONS ========== */
+.condition-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.condition-card {
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.condition-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.condition-card.selected {
+  border-color: var(--primary);
+  background-color: rgba(11, 61, 145, 0.1);
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: #0a3174;
+  transform: translateY(-2px);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.btn-secondary {
+  background-color: var(--gray);
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+/* ========== RESULTS PANEL ========== */
+#loading-results {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.1rem;
+  color: var(--gray);
+}
+
+.spinner {
+  border: 5px solid var(--light-gray);
+  border-top: 5px solid var(--primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 1rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== TABS & CHARTS ========== */
+.tab-container {
+  margin-top: 2rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  background-color: var(--light-gray);
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.tab:hover {
+  background-color: var(--gray);
+  color: white;
+}
+
+.tab.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========== CHART CANVAS ========== */
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========== PROBABILITY CARDS ========== */
+.probability-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.probability-card {
+  background-color: white;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 6px var(--card-shadow);
+  transition: all 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.probability-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.probability-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.probability-card.high-probability {
+  border: 2px solid var(--secondary);
+}
+
+/* ========== DATA TABLE ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th,
+table td {
+  padding: 0.75rem;
+  border: 1px solid var(--light-gray);
+  text-align: left;
+}
+
+table th {
+  background-color: var(--light-gray);
+}
+
+/* ========== AUTOCOMPLETE ========== */
+#autocomplete-results div {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#autocomplete-results div:hover,
+#autocomplete-results div.autocomplete-active {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* ========== NO RESULTS ========== */
+.no-results {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--gray);
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background-color: var(--primary);
+  color: white;
+  padding: 1rem 0;
+  margin-top: 3rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  color: white;
+  margin-left: 1rem;
+  text-decoration: underline;
+}
+
+.footer-links a:hover {
+  text-decoration: none;
+}

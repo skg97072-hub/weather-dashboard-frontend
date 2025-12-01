@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personalized Weather Application</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 5.5V7H9V5.5L3 7V9L9 10.5V12H15V10.5L21 9ZM15 19H9V14H15V19ZM12 22C10.9 22 10 21.1 10 20H14C14 21.1 13.1 22 12 22Z"/>
+        </svg>
+        <div>
+          <h1>Weather Probability Dashboard</h1>
+          <div class="tagline">Check weather conditions & trends</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="toggle-theme" class="btn btn-secondary" aria-pressed="false">🌓 Toggle Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="dashboard">
+
+      <!-- QUERY PANEL -->
+      <div class="query-panel" role="region" aria-labelledby="query-title">
+        <h2 id="query-title" class="panel-title">Query Parameters</h2>
+
+        <div class="form-group">
+          <label for="location-search">Search Location (name or lat,lng)</label>
+          <div class="location-search-row">
+            <input type="text" id="location-search" placeholder="Type city name or paste coordinates (lat,lng)" autocomplete="off"/>
+            <div class="location-buttons">
+              <button id="search-location-btn" class="btn">Search</button>
+              <button id="use-location-btn" class="btn btn-secondary">Use my location</button>
+            </div>
+          </div>
+          <div id="autocomplete-list" class="autocomplete-list" aria-live="polite">
+            <div id="autocomplete-results"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Location on Map</label>
+          <div class="map-container"><div id="map"></div></div>
+          <div class="location-info">Selected: <span id="selected-location">None</span></div>
+        </div>
+
+        <div class="form-group">
+          <label for="date-select">Date</label>
+          <input type="date" id="date-select"/>
+        </div>
+
+        <div class="form-group">
+          <label>Weather Conditions</label>
+          <div class="condition-selector">
+            <div class="condition-card" data-condition="temperature">🌡️ Temperature</div>
+            <div class="condition-card" data-condition="rain">🌧️ Rain</div>
+            <div class="condition-card" data-condition="cloud">☁️ Cloud Cover</div>
+            <div class="condition-card" data-condition="wind">💨 Wind</div>
+            
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Probability Threshold</label>
+          <div class="threshold-control">
+            <span>Show conditions with probability &gt;</span>
+            <input type="number" id="probability-threshold" min="0" max="100" value="50" />
+            <span>%</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="query-btn" class="btn btn-block">Get Weather Probabilities</button>
+          <button id="reset-btn" class="btn btn-secondary btn-block">Reset</button>
+        </div>
+      </div>
+
+      <!-- RESULTS PANEL -->
+      <div class="results-panel" role="region" aria-labelledby="results-title">
+        <h2 id="results-title" class="panel-title">Results</h2>
+
+        <div id="loading-results" class="loading">
+          <div class="spinner"></div>
+          <p>Analyzing NASA Earth observation data...</p>
+        </div>
+
+        <div id="results-content">
+          <div class="results-header">
+            <div class="location-display" id="results-location">Location Name</div>
+            <div class="date-display" id="results-date">Date</div>
+          </div>
+
+          <div class="probability-cards" id="probability-cards" aria-live="polite"></div>
+
+          <div class="tab-container">
+            <div class="tabs" role="tablist">
+              <div class="tab active" data-tab="chart" role="tab" aria-selected="true">📊 Chart</div>
+              <div class="tab" data-tab="data" role="tab" aria-selected="false">📋 Table</div>
+              <div class="tab" data-tab="trend" role="tab" aria-selected="false">📈 Trends</div>
+            </div>
+
+            <div class="tab-content active" id="chart-tab"><canvas id="probability-chart"></canvas></div>
+            <div class="tab-content" id="data-tab">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Condition</th>
+                    <th>Probability</th>
+                    <th>Historical Avg</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="data-table-body"></tbody>
+              </table>
+            </div>
+            <div class="tab-content" id="trend-tab"><canvas id="trend-chart"></canvas></div>
+          </div>
+
+          <div class="data-actions">
+            <button id="download-csv" class="btn btn-secondary">Download CSV</button>
+            <button id="download-json" class="btn btn-secondary">Download JSON</button>
+          </div>
+        </div>
+
+        <div id="no-results" class="no-results">
+          <h3>No Results Yet</h3>
+          <p>Select a location, date, and condition to see data.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2025 Personalized Weather Application</p>
+      <div class="footer-links">
+        <a href="#" target="_blank">Data Used</a>
+        <a href="#" target="_blank">Documentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
